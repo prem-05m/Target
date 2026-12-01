@@ -9,7 +9,7 @@ param (
 $ErrorActionPreference = "Stop"
 
 $workspaceRoot = "f:\Webs and Apps\Finl yr Project\WiFiDirectFileTransfer-Kotlin-main"
-$projectDir = Join-Path $workspaceRoot "PC WifiDirect"
+$projectDir = Join-Path $workspaceRoot "TargetPC"
 $csprojPath = Join-Path $projectDir "TargetPC.csproj"
 $publishDir = Join-Path $projectDir "Publish\TargetPC_Standalone"
 $msixLayout = Join-Path $projectDir "msix_layout"
@@ -48,7 +48,7 @@ $manifestContent = @"
     <DisplayName>TARGET PC</DisplayName>
     <PublisherDisplayName>$PublisherDisplayName</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-    <Description>TARGET PC - Ultra-fast Wi-Fi Direct file sharing and messaging between PC and Android.</Description>
+    <Description>TARGET PC - High-speed offline P2P file sharing and messaging between PC and Android.</Description>
   </Properties>
 
   <Dependencies>
@@ -65,7 +65,7 @@ $manifestContent = @"
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="TARGET PC"
-        Description="TARGET PC - Ultra-fast Wi-Fi Direct file sharing"
+        Description="TARGET PC - High-speed offline P2P file sharing"
         BackgroundColor="#0B0F19"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

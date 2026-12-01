@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Wifi Direct"
+rootProject.name = "Target"
 include(":app")

@@ -13,12 +13,13 @@
 Thumbs.db
 
 # Publish & packaged binaries (keep repo lightweight & under GitHub 100MB limit)
-PC WifiDirect/Publish/
-PC WifiDirect/msix_layout/
+TargetPC/Publish/
+TargetPC/msix_layout/
 *.exe
 *.msix
 *.apk
 /TargetPC_v1.0_Windows_x64.zip
+/TargetPC_v2.0_Windows_x64.zip
 
 # Local config & signing keys
 local.properties

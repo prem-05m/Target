@@ -419,7 +419,7 @@
                         android:gravity="center"
                         android:paddingVertical="32dp"
                         android:fontFamily="@font/roboto_regular"
-                        android:text="Looking for Windows TargetPC...\nConnect Phone &amp; PC to the same Wi-Fi or Hotspot"
+                        android:text="Looking for Windows TARGET PC...\nConnect Laptop Wi-Fi to Phone Hotspot"
                         android:textColor="@color/screen_secondary_text"
                         android:textSize="13.5sp" />
                     </LinearLayout>

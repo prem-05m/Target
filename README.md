@@ -1,137 +1,98 @@
-<p align="center">
-  <a href="https://github.com/dawidolko/WiFiDirectFileTransfer-Kotlin"><img src="docs/readme/banner.webp" alt="WiFiDirect File Transfer: mobile. Two phones, no network" width="100%"></a>
-</p>
+# ⚡ TARGET & TARGET PC
 
-# WiFiDirect File Transfer
+> **High-speed, offline-capable P2P file transfer and real-time local + Tailscale messaging across Android and Windows PC — zero cloud, zero external servers.**
 
-> 📱 **Two phones, no network** — an Android app that sends files over Wi-Fi Direct, with no router, no account and no cloud in between
-
-**WiFiDirect File Transfer** moves files straight between two Android devices. Wi-Fi Direct negotiates the link, one device becomes the sender and the other the receiver, and the bytes go over a socket between them. Nothing is uploaded, nothing passes through a server, and the two phones do not need to be on the same network — or on any network at all.
-
-Around the transfer itself sit the things that make it usable twice: a history of what was sent where, a list of trusted devices so a familiar phone need not be re-identified, and a battery receiver that warns before a long transfer starts on a nearly flat device.
-
-![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)
-![Android](https://img.shields.io/badge/Android-Wi--Fi%20Direct-3DDC84?logo=android&logoColor=white)
-![Gradle](https://img.shields.io/badge/Gradle-KTS-02303A?logo=gradle&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Compose-theme-4285F4?logo=jetpackcompose&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-
-**Demo:** [watch on YouTube](https://youtube.com/shorts/CwdRK33g_8U?feature=share) · [local recording](videos/ApplicationTest.mp4)
-
-**[Video](https://www.youtube.com/shorts/CwdRK33g_8U)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+TARGET (**`Target Android`**) and TARGET PC (**`TargetPC`**) move files and messages directly between your devices using an embedded dual-stack networking engine written natively in **Kotlin (Android)** and **C# / .NET 8 / WPF (Windows)**.
 
 ---
 
-## 🎯 Key Features
+## 📁 Repository Structure
 
-- **Peer-to-peer, not cloud** — Wi-Fi Direct forms the link and a socket carries the file. No router, no internet connection and no third party holding the data.
-- **Sender and receiver are separate screens** — `FileSenderActivity` and `FileReceiverActivity` each handle their own half of the exchange, including the IP address callback that pairs them.
-- **Transfer history** — `TransferHistoryManager` records what went where, so the app can answer "did that actually send?" after the fact.
-- **Trusted devices** — a device can be remembered, so a phone you send to every day is not a fresh discovery every time.
-- **Battery awareness** — a broadcast receiver watches the level, because a large transfer that dies halfway is worse than one that never starts.
-- **Permissions handled explicitly** — Wi-Fi Direct discovery needs location access on Android; the app asks for it and explains why rather than failing silently.
-- **A splash screen and a themed UI** — Compose theming (`Color.kt`, `Theme.kt`, `Type.kt`) keeps the look consistent across activities.
-- **Two builds included** — `app-debug.apk` and `app-release.apk` are in the repository, so the app can be tried without a toolchain.
+| Folder | Platform | Stack |
+|---|---|---|
+| [`Target Android/`](./Target%20Android) | Android 7.0+ (`minSdk 24`, `targetSdk 36`) | Kotlin, Jetpack Compose + AppCompat XML, Coroutines, Gson, `WifiP2pManager` |
+| [`TargetPC/`](./TargetPC) | Windows 10 / 11 (`x64`) | C#, .NET 8, WPF, `System.Net.Sockets`, `SslStream`, `System.Text.Json` |
+| [`docs/screenshots/`](./docs/screenshots) | App UI captures | Real screenshots of **TARGET PC** & **TARGET** |
 
----
-
-## 🖼️ Screenshots
-
-| Main menu                                   | Wi-Fi Direct connection                      | Transfer history                            |
-| ------------------------------------------- | -------------------------------------------- | ------------------------------------------- |
-| [<img src="img/img1.png" width="240" alt="The main menu"/>](img/img1.png) | [<img src="img/img2.png" width="240" alt="The Wi-Fi Direct connection screen"/>](img/img2.png) | [<img src="img/img3.png" width="240" alt="The transfer history list"/>](img/img3.png) |
-
-| Trusted devices                             | File receiver                                | Location permission                          |
-| ------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| [<img src="img/img4.png" width="240" alt="Trusted device management"/>](img/img4.png) | [<img src="img/img5.png" width="240" alt="The file receiver screen"/>](img/img5.png) | [<img src="img/img7.png" width="240" alt="The location permission prompt"/>](img/img7.png) |
+> **Platform Support Note:** Windows (`TargetPC.exe`, `.zip`, `.msix`) and Android (`.apk`) builds are supported from this codebase. Linux and iOS/macOS targets are not present in this repository (`TargetPC` depends on `.NET 8 WPF` / `net8.0-windows`).
 
 ---
 
-## 🧩 How a Transfer Works
+## 🔗 Real-Time Connection Modes & Setup
 
-```
-Device A                                    Device B
-  │  discover peers (Wi-Fi Direct)             │
-  │ ─────────────────────────────────────────▶ │
-  │  connect — one side becomes group owner    │
-  │ ◀───────────────────────────────────────── │
-  │  receiver reports its IP (IpAddressCallback)
-  │ ◀───────────────────────────────────────── │
-  │  file sent over a socket                   │
-  │ ─────────────────────────────────────────▶ │
-  │  both write the result into history        │
-```
+Every transfer mode is strictly scoped to the fastest reliable direct link and works **100% offline** (and remains isolated from active internet adapters like Ethernet Fiber or Mobile Data):
 
-The group owner's address is what the sender needs, which is why the callback exists: without it the sender would have no idea where to open the socket.
+| Scenario | Transport Used | How to Connect |
+|---|---|---|
+| **Phone ↔ Phone** | **Wi-Fi Direct only** (`192.168.49.*`) | Open **TARGET** on both phones → grant Location / Nearby Wi-Fi permissions → tap **Receive** or select the nearby Wi-Fi Direct peer on **Home** → accept the Wi-Fi Direct prompt and transfer directly with no router needed. |
+| **Laptop / Windows PC ↔ Phone** | **Phone Hotspot ↔ Laptop Wi-Fi only** | Turn on **Mobile Hotspot** (5 GHz recommended) on the phone → connect your Windows PC's Wi-Fi to that hotspot → open **TARGET PC** on Windows and **PC Share** on Android. Only the phone hosting the active hotspot is authorized to exchange files with the PC. |
+| **Windows PC ↔ Windows PC** | **Same Wi-Fi LAN / Ethernet / Hotspot** | Connect both Windows PCs to the same Wi-Fi, Ethernet switch, or Hotspot → open **TARGET PC** → switch to the **PC to PC** tab → auto-discovered PCs appear immediately for direct single-stream TLS transfer. |
+| **Chats (Local + Cross-Network)** | **Local TCP + Tailscale VPN (`100.64.0.0/10`)** | Works offline on Wi-Fi Direct, Hotspot, or LAN, **and** across separate internet connections (e.g., PC on Wi-Fi/Ethernet + Tailscale and Phone on Mobile Data + Tailscale) over TCP port `8779`. |
 
 ---
 
-## 🛠️ Technology Stack
+## 💬 Real-Time Chats & 📜 Transfer History
 
-| Technology            | Role                                                        |
-| --------------------- | ----------------------------------------------------------- |
-| **Kotlin**            | Application language.                                        |
-| **Android Wi-Fi P2P** | Peer discovery, connection and group ownership.              |
-| **Sockets**           | The file transfer itself.                                    |
-| **BroadcastReceiver** | Wi-Fi Direct state changes and battery level.                |
-| **Jetpack Compose**   | Theme (colours, typography) shared across the activities.    |
-| **Gradle (KTS)**      | Build configuration.                                         |
+- **Chats (`TARGET` & `TARGET PC`):**
+  - Instant peer discovery and two-way text, voice notes (audio recording/playback), images, stickers, GIFs, replies, emoji reactions, unread counters, and per-device filtering (`All`, `Unread`, `Mobiles`, `PCs`).
+  - Automatic sync and offline pending-message queue flush (`flushPendingMessagesToPeer`) once a peer comes back online.
+- **Transfer History:**
+  - Persistent local transfer logs split by `All`, `Sent`, and `Received`, displaying file size, average throughput (`MB/s`), timestamp, SHA-256 verification status, file thumbnails, and one-click open / show-in-folder actions.
 
 ---
 
-## 🚀 Getting Started
+## ⚙️ Backend Networking Architecture
 
-### Try the build
+TARGET embeds its full P2P engine inside both apps (no Node.js, Socket.IO, or external broker):
 
-Install `app-release.apk` on two Android devices (Android 6.0 or newer, Wi-Fi Direct supported). Enable Wi-Fi and grant location permission on both.
+| Port | Protocol | Service |
+|---|---|---|
+| `8780` | **UDP** | Multi-interface `TARGET_SHARE` discovery beacon (broadcast every `2.5s`, preserves multiple candidate routes per `DeviceId`, filters virtual/WSL/Hyper-V adapters). |
+| `8778` | **TCP + TLS** | Single-stream `FILE_V2` transfer engine (`ProtocolVersion = 2`) with `2 MB` TCP socket buffers, adaptive `512 KB–2 MB` I/O buffers, inline SHA-256 verification (`IncrementalHash` / `MessageDigest`), interrupted partial-file resume, path traversal protection, and instant cancellation (`CancelActiveTransfers()`). |
+| `8779` | **TCP** | Persistent JSON control & chat channel (`HELLO`, `CHAT_MSG`, `AUTH_REJECT`) over local interfaces and Tailscale CGNAT (`100.64.0.0/10`). |
 
-### Build it yourself
+### Bandwidth & Internet Isolation (`BandwidthController`)
+- **Default Mode (`MaximumSpeed` / `MAXIMUM_SPEED`):** Unlimited (`0` cap).
+- **Hardware Isolation:** Transfers running over `WIFI_DIRECT`, `PHONE_HOTSPOT`, or a dedicated non-internet adapter bypass throttling completely so local file transfers run at full link speed even while Ethernet or Mobile Data stays connected.
+- **Shared-Adapter Pacing Modes:** Optional `Balanced` (`80 Mbps` Wi-Fi / `350 Mbps` Ethernet) and `InternetSafe` (`12 Mbps` default, `1–500 Mbps` configurable) modes when sharing a single adapter with internet traffic.
 
-```bash
-git clone https://github.com/dawidolko/WiFiDirectFileTransfer-Kotlin.git
-cd WiFiDirectFileTransfer-Kotlin/WifiDirect
+---
 
-./gradlew assembleDebug          # build
-./gradlew installDebug           # install on a connected device
+## 📸 Screenshots
+
+### Windows — TARGET PC
+
+| Home Dashboard | PC to PC Sharing |
+|---|---|
+| ![TARGET PC Home](./docs/screenshots/pc_home.png) | ![TARGET PC to PC](./docs/screenshots/pc_to_pc.png) |
+
+| Transfer History | Real-Time Chats | Settings |
+|---|---|---|
+| ![TARGET PC History](./docs/screenshots/pc_history.png) | ![TARGET PC Chats](./docs/screenshots/pc_chats.png) | ![TARGET PC Settings](./docs/screenshots/pc_settings.png) |
+
+### Android — TARGET
+
+| Home (Wi-Fi Direct) | PC & Laptop Sharing | Transfer History | Chats |
+|---|---|---|---|
+| ![TARGET Home](./docs/screenshots/android_home.png) | ![TARGET PC Share](./docs/screenshots/android_pc.png) | ![TARGET History](./docs/screenshots/android_history.png) | ![TARGET Chats](./docs/screenshots/android_chats.png) |
+
+---
+
+## 🛠️ Building from Source
+
+### Windows (`TargetPC`)
+Requires **.NET 8 SDK** (`net8.0-windows`):
+```powershell
+cd TargetPC
+dotnet build TargetPC.csproj -c Release
+# Self-contained single-file EXE:
+dotnet publish TargetPC.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o Publish\TargetPC_Standalone
 ```
 
-Or open the `WifiDirect/` directory in Android Studio and run it on a physical device — Wi-Fi Direct is not available in the emulator.
-
----
-
-## 📁 Project Structure
-
+### Android (`Target Android`)
+Requires **JDK 17** and **Android SDK** (`Target Android/local.properties` with `sdk.dir`):
+```powershell
+cd "Target Android"
+.\gradlew.bat testDebugUnitTest assembleDebug
 ```
-WiFiDirectFileTransfer-Kotlin/
-├── WifiDirect/                       # the application
-│   └── app/src/main/java/pl/dawidolko/wifidirect/
-│       ├── SplashActivity.kt         # entry screen
-│       ├── MainActivity.kt           # menu
-│       ├── WifiDirectActivity.kt     # discovery and connection
-│       ├── FileActivity/
-│       │   ├── FileSenderActivity.kt    # sending half
-│       │   ├── FileReceiverActivity.kt  # receiving half
-│       │   └── IpAddressCallback.kt     # how the sender learns where to connect
-│       ├── HistoryActivity/          # history screen, adapter, manager
-│       ├── TrustedDevicesActivity/   # remembered devices
-│       ├── receivers/                # battery level receiver
-│       └── ui/theme/                 # Compose colours, theme, typography
-├── WifiP2P/                          # reference implementation studied while building
-├── app-debug.apk / app-release.apk   # ready-to-install builds
-├── img/                              # interface screenshots
-└── videos/                           # demo recording
-```
-
----
-
-## 📄 License
-
-MIT © [Dawid Olko](https://dawidolko.pl)
-
----
-
-## 👨‍💻 Author
-
-**Dawid Olko** · Fullstack / AI Developer
-
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+Output APK: `Target Android/app/build/outputs/apk/debug/app-debug.apk`
