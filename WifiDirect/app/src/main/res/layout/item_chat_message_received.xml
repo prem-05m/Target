@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:paddingVertical="3dp">
+
+    <LinearLayout
+        android:id="@+id/bubbleRoot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="56dp"
+        android:background="@drawable/bg_chat_bubble_received"
+        android:elevation="0dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/tvSenderLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:fontFamily="@font/roboto_bold"
+            android:text="Peer"
+            android:textColor="@color/glass_accent"
+            android:textSize="12sp" />
+
+        <!-- Quoted Reply Container -->
+        <LinearLayout
+            android:id="@+id/replyQuoteContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:background="#180F172A"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="6dp"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="3dp"
+                android:layout_height="match_parent"
+                android:background="@color/glass_accent" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvQuoteSender"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/roboto_bold"
+                    android:maxLines="1"
+                    android:text="Peer"
+                    android:textColor="@color/glass_accent"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvQuotePreview"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/roboto_regular"
+                    android:maxLines="2"
+                    android:text="Original message"
+                    android:textColor="@color/screen_secondary_text"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Media (Sticker / GIF) + overlay bottom-right time pill -->
+        <FrameLayout
+            android:id="@+id/mediaContainer"
+            android:layout_width="176dp"
+            android:layout_height="176dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ivMediaMessage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Sticker or GIF"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:id="@+id/tvMediaMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="4dp"
+                android:background="#99000000"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="2dp"
+                android:text="12:30 PM"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </FrameLayout>
+
+        <!-- Text Content + Time on same line -->
+        <FrameLayout
+            android:id="@+id/textWrapper"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvMessageText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto_regular"
+                android:text="Message"
+                android:textColor="@color/screen_text"
+                android:textColorLink="@color/glass_accent"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvTextMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:paddingBottom="1dp"
+                android:text="12:30 PM"
+                android:textColor="@color/screen_secondary_text"
+                android:textSize="11sp" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvReadMore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_glass_chip_unselected"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/roboto_bold"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="3dp"
+            android:text="⌄ Read more"
+            android:textColor="@color/glass_accent"
+            android:textSize="11.5sp"
+            android:visibility="gone" />
+
+        <!-- Rich WhatsApp-Style Link Preview Card (Banner Thumbnail + Title + Short Desc + Host) -->
+        <LinearLayout
+            android:id="@+id/linkPreviewCard"
+            android:layout_width="248dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_glass_pill_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ivLinkFavicon"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp">
+
+                <FrameLayout
+                    android:id="@+id/linkBadgeBg"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_blue_circle">
+
+                    <TextView
+                        android:id="@+id/tvLinkBadgeGlyph"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/roboto_bold"
+                        android:text="🌐"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="9dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvLinkTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/roboto_bold"
+                        android:maxLines="2"
+                        android:text="Website"
+                        android:textColor="@color/screen_text"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvLinkDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/roboto_regular"
+                        android:maxLines="2"
+                        android:text="Short description"
+                        android:textColor="@color/screen_secondary_text"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvLinkHost"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/roboto_regular"
+                        android:maxLines="1"
+                        android:text="example.com"
+                        android:textColor="@color/glass_accent"
+                        android:textSize="10.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Voice Audio Message: File Name + Play/Pause + Waveform + Avatar/Speed Control -->
+        <LinearLayout
+            android:id="@+id/audioContainer"
+            android:layout_width="274dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvAudioFileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/roboto_bold"
+                android:maxLines="1"
+                android:text="Voice Message"
+                android:textColor="@color/glass_accent"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnPlayAudio"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Play voice message"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_m3_play"
+                    app:tint="@color/screen_text" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.devotional.phynex.views.AudioWaveformView
+                        android:id="@+id/audioWaveformView"
+                        android:layout_width="match_parent"
+                        android:layout_height="24dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvAudioDuration"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="00:05"
+                            android:textColor="@color/screen_secondary_text"
+                            android:textSize="10.5sp" />
+
+                        <TextView
+                            android:id="@+id/tvAudioMeta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="12:30 PM"
+                            android:textColor="@color/screen_secondary_text"
+                            android:textSize="10.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="42dp"
+                    android:layout_height="42dp">
+
+                    <FrameLayout
+                        android:id="@+id/audioAvatarGroup"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp">
+
+                        <ImageView
+                            android:id="@+id/ivAudioSenderAvatar"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_chat_circle_glass"
+                            android:padding="9dp"
+                            android:src="@drawable/ic_m3_phone"
+                            app:tint="@color/glass_accent" />
+
+                        <ImageView
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:layout_gravity="bottom|start"
+                            android:src="@drawable/ic_m3_mic"
+                            app:tint="@color/glass_accent" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/btnAudioSpeed"
+                        android:layout_width="40dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_chat_pill_glass"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/roboto_bold"
+                        android:gravity="center"
+                        android:text="1x"
+                        android:textColor="@color/screen_text"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvReactions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="-6dp"
+        android:background="@drawable/bg_glass_icon_badge"
+        android:elevation="4dp"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:text="👍"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+</LinearLayout>

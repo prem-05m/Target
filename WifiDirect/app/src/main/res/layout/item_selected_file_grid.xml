@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp">
+
+    <LinearLayout
+        android:id="@+id/cardSelectedThumb"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_device_card_white"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:padding="6dp">
+
+        <ImageView
+            android:id="@+id/ivSelectedThumb"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:contentDescription="Selected file"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_m3_file" />
+
+        <TextView
+            android:id="@+id/tvSelectedChipName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="middle"
+            android:fontFamily="@font/roboto_bold"
+            android:maxLines="1"
+            android:text="File.jpg"
+            android:textColor="@color/screen_text"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/tvSelectedChipSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto_regular"
+            android:maxLines="1"
+            android:text="1.2 MB"
+            android:textColor="@color/screen_secondary_text"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/btnRemoveSelectedFile"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/bg_grid_check_selected"
+        android:clickable="true"
+        android:contentDescription="Unselect file"
+        android:elevation="6dp"
+        android:focusable="true"
+        android:padding="5dp"
+        android:src="@drawable/ic_m3_check"
+        app:tint="#FFFFFF" />
+
+</FrameLayout>

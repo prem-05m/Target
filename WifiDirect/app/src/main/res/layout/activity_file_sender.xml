@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/senderRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_clean_bg"
+    android:orientation="vertical"
+    tools:context=".FileActivity.FileSenderActivity">
+
+    <!-- Top Header Bar -->
+    <LinearLayout
+        android:id="@+id/senderTopHeaderContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/home_clean_bg"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/senderTopBar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:paddingHorizontal="12dp">
+
+            <ImageButton
+                android:id="@+id/btnSenderBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Back"
+                android:padding="10dp"
+                android:src="@drawable/ic_m3_arrow_back"
+                app:tint="@color/screen_text" />
+
+            <TextView
+                android:id="@+id/tvSenderHeaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/roboto_bold"
+                android:text="Send Files"
+                android:textColor="@color/screen_text"
+                android:textSize="18sp" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Body Container holding Animated Upward Particles + Picker & Expanded Modes -->
+    <FrameLayout
+        android:id="@+id/senderContentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.devotional.phynex.views.FloatingParticlesView
+            android:id="@+id/senderParticles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- MODE 1: Clean Material3 Monochrome Icons (No Back Containers) + Selected Tray -->
+        <LinearLayout
+            android:id="@+id/layoutSenderPickerMode"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:orientation="vertical">
+
+            <ScrollView
+                android:id="@+id/senderPickerScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:paddingHorizontal="20dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp">
+
+                    <!-- Row 1: Photos | Videos (Pure Material3 B&W Icons, NO Back Container) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/cardCatPhotos"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/iconCatPhotos"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:contentDescription="Photos"
+                                android:src="@drawable/ic_m3_image"
+                                app:tint="@color/screen_text" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="Photos"
+                                android:textColor="@color/screen_text"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvPhotosCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/roboto_regular"
+                                android:text="Tap to pick"
+                                android:textColor="@color/screen_secondary_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/cardCatVideos"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/iconCatVideos"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:contentDescription="Videos"
+                                android:src="@drawable/ic_m3_video"
+                                app:tint="@color/screen_text" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="Videos"
+                                android:textColor="@color/screen_text"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvVideosCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/roboto_regular"
+                                android:text="Tap to pick"
+                                android:textColor="@color/screen_secondary_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Row 2: Music | Documents -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/cardCatMusic"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/iconCatMusic"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:contentDescription="Music"
+                                android:src="@drawable/ic_m3_audio"
+                                app:tint="@color/screen_text" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="Music"
+                                android:textColor="@color/screen_text"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvMusicCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/roboto_regular"
+                                android:text="Tap to pick"
+                                android:textColor="@color/screen_secondary_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/cardCatDocuments"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/iconCatDocuments"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:contentDescription="Documents"
+                                android:src="@drawable/ic_m3_doc"
+                                app:tint="@color/screen_text" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="Documents"
+                                android:textColor="@color/screen_text"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvDocumentsCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/roboto_regular"
+                                android:text="Tap to pick"
+                                android:textColor="@color/screen_secondary_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Row 3: Apps | Others -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/cardCatApps"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/iconCatApps"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:contentDescription="Apps"
+                                android:src="@drawable/ic_m3_apk"
+                                app:tint="@color/screen_text" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="Apps"
+                                android:textColor="@color/screen_text"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvAppsCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/roboto_regular"
+                                android:text="Tap to pick"
+                                android:textColor="@color/screen_secondary_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/cardCatOthers"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/iconCatOthers"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:contentDescription="Others"
+                                android:src="@drawable/ic_m3_file"
+                                app:tint="@color/screen_text" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="Others"
+                                android:textColor="@color/screen_text"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvOthersCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/roboto_regular"
+                                android:text="Browse all"
+                                android:textColor="@color/screen_secondary_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Selected Files Section (Swipe up or tap Send to expand) -->
+                    <LinearLayout
+                        android:id="@+id/selectedSectionContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="6dp">
+
+                        <View
+                            android:id="@+id/selectedSwipeHandle"
+                            android:layout_width="36dp"
+                            android:layout_height="4dp"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginBottom="10dp"
+                            android:background="@drawable/bg_sheet_handle"
+                            android:visibility="gone" />
+
+                        <!-- Selected (N) line with '+' icon on the line itself -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvSelectedHeader"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="Selected (0)"
+                                android:textColor="@color/screen_text"
+                                android:textSize="14.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvSelectedTotalSize"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:fontFamily="@font/roboto_regular"
+                                android:text="0 B"
+                                android:textColor="@color/screen_secondary_text"
+                                android:textSize="13sp" />
+
+                            <ImageButton
+                                android:id="@+id/btnAddMoreFiles"
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="Add more files"
+                                android:padding="5dp"
+                                android:src="@drawable/ic_m3_add"
+                                app:tint="@color/screen_text" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSelectedEmptyHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:gravity="center"
+                            android:text="Tap any category above to select files"
+                            android:textColor="@color/screen_secondary_text"
+                            android:textSize="13sp" />
+
+                        <!-- Horizontal Selected Tray (No '+' box here) -->
+                        <LinearLayout
+                            android:id="@+id/traySelectedContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:minHeight="136dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvSelectedFiles"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Bottom Confirm Files Button -->
+            <LinearLayout
+                android:id="@+id/bottomSendBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:id="@+id/btnSendFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_blue_pill_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/roboto_bold"
+                    android:gravity="center"
+                    android:text="Confirm Files"
+                    android:textColor="@color/nav_active_pill_text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- MODE 2: Expanded Selected Files Page (Swipe Up or Click Confirm Files) -->
+        <LinearLayout
+            android:id="@+id/layoutSenderExpandedMode"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Drag Down Handle + Single Compact Row: Img, Video, Files, + -->
+            <LinearLayout
+                android:id="@+id/expandedTopGestureArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="8dp">
+
+                <View
+                    android:layout_width="38dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_sheet_handle" />
+
+                <!-- Single Row Smaller Icons: Collapse | Img | Video | Files | + -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/btnCollapseExpanded"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Collapse"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_m3_arrow_down"
+                        app:tint="@color/screen_text" />
+
+                    <LinearLayout
+                        android:id="@+id/btnQuickImg"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="4dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_m3_image"
+                            app:tint="@color/screen_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:text="Img"
+                            android:textColor="@color/screen_secondary_text"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnQuickVideo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="4dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_m3_video"
+                            app:tint="@color/screen_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:text="Video"
+                            android:textColor="@color/screen_secondary_text"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnQuickFiles"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="4dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_m3_doc"
+                            app:tint="@color/screen_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:text="Files"
+                            android:textColor="@color/screen_secondary_text"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnQuickPlus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="4dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_m3_add"
+                            app:tint="@color/screen_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/roboto_regular"
+                            android:text="More"
+                            android:textColor="@color/screen_secondary_text"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/device_card_border" />
+
+            <!-- Selected Header + Grid / List Toggle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/tvExpandedSelectedHeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/roboto_bold"
+                    android:text="Selected (0)"
+                    android:textColor="@color/screen_text"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvExpandedSelectedSize"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:fontFamily="@font/roboto_regular"
+                    android:text="0 B"
+                    android:textColor="@color/screen_secondary_text"
+                    android:textSize="13sp" />
+
+                <ImageButton
+                    android:id="@+id/btnExpandedSelectAll"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Select all files"
+                    android:padding="4dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_m3_circle_outline"
+                    app:tint="@color/screen_text" />
+
+                <ImageButton
+                    android:id="@+id/btnExpandedRemove"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Remove selected files"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_m3_delete"
+                    app:tint="@color/glass_danger_text" />
+
+                <ImageButton
+                    android:id="@+id/btnExpandedViewToggle"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Switch Grid or List"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_m3_list"
+                    app:tint="@color/screen_text" />
+            </LinearLayout>
+
+            <!-- Expanded Grid / List RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvExpandedSelectedFiles"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="12dp" />
+
+            <!-- Bottom Send Now Button -->
+            <LinearLayout
+                android:id="@+id/bottomExpandedSendBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/home_clean_bg"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:id="@+id/btnExpandedSendNow"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_blue_pill_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/roboto_bold"
+                    android:gravity="center"
+                    android:text="Send Now (0 Files)"
+                    android:textColor="@color/nav_active_pill_text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

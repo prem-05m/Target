@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/receiverRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_clean_bg"
+    android:orientation="vertical"
+    tools:context=".FileActivity.FileReceiverActivity">
+
+    <!-- Top Header Bar Container (wrap_content so insets expand it safely) -->
+    <LinearLayout
+        android:id="@+id/receiverTopHeaderContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/home_clean_bg"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/receiverTopBar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:paddingHorizontal="12dp">
+
+            <ImageButton
+                android:id="@+id/btnReceiverBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Back"
+                android:padding="10dp"
+                android:src="@drawable/ic_m3_arrow_back"
+                app:tint="@color/screen_text" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/roboto_bold"
+                android:text="File Receiver"
+                android:textColor="@color/screen_text"
+                android:textSize="18sp" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.devotional.phynex.views.FloatingParticlesView
+            android:id="@+id/receiverParticles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ScrollView
+            android:id="@+id/receiverScrollRoot"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="24dp">
+
+            <!-- Radar Concentric Circles with Blue Paper Plane -->
+            <FrameLayout
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_radar_circles">
+
+                <ImageView
+                    android:id="@+id/ivReceiverPlane"
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Receiver Radar"
+                    android:src="@drawable/ic_send_plane_blue" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvReadyToReceive"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/roboto_bold"
+                android:text="Ready to receive files"
+                android:textColor="@color/screen_text"
+                android:textSize="20sp" />
+
+            <!-- Saving path pill -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_pill_badge_soft"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:src="@drawable/ic_m3_folder_open"
+                    app:tint="@color/screen_text" />
+
+                <TextView
+                    android:id="@+id/tvReceiverSaveInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_bold"
+                    android:text="Saving to Downloads/Target"
+                    android:textColor="@color/screen_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- IP pill -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_pill_badge_soft"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:src="@drawable/ic_m3_wifi"
+                    app:tint="@color/screen_secondary_text" />
+
+                <TextView
+                    android:id="@+id/tvReceiverIp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_bold"
+                    android:text="192.168.1.42"
+                    android:textColor="@color/screen_secondary_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Start Receiving Monochrome Pill Button -->
+            <TextView
+                android:id="@+id/btnStartReceive"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="32dp"
+                android:background="@drawable/bg_blue_pill_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/roboto_bold"
+                android:gravity="center"
+                android:text="▶  Start Receiving"
+                android:textColor="@color/nav_active_pill_text"
+                android:textSize="16sp" />
+
+            <!-- Stop Receiving Pill Button (Hidden by default, shown when listening) -->
+            <TextView
+                android:id="@+id/btnStopReceive"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_red_pill_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/roboto_bold"
+                android:gravity="center"
+                android:text="⏹  Stop Receiving"
+                android:textColor="@color/screen_text"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <!-- Open Downloads Outline Pill Button -->
+            <TextView
+                android:id="@+id/btnOpenDownloads"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_outline_pill_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/roboto_bold"
+                android:gravity="center"
+                android:text="📁  Open Downloads"
+                android:textColor="@color/screen_text"
+                android:textSize="15sp" />
+
+            <!-- Status Card at bottom -->
+            <LinearLayout
+                android:id="@+id/receiverStatusCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:background="@drawable/bg_device_card_white"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvReceiverStatusHeadline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_bold"
+                    android:text="🟢 Waiting for sender..."
+                    android:textColor="@color/screen_text"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/roboto_regular"
+                    android:text="Keep this screen open to receive files."
+                    android:textColor="@color/screen_secondary_text"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+    </FrameLayout>
+
+</LinearLayout>

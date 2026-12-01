@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardSelectedThumb"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_margin="3dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/chat_input_bg">
+
+        <ImageView
+            android:id="@+id/ivSelectedThumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Selected file thumbnail"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_m3_file" />
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/tvSelectedChipName"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/btnRemoveSelectedFile"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:elevation="12dp"
+        android:translationZ="12dp"
+        android:outlineProvider="none"
+        android:background="@drawable/bg_grid_check_selected"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Unselect file"
+        android:padding="5dp"
+        android:src="@drawable/ic_m3_check"
+        app:tint="#FFFFFF" />
+
+</FrameLayout>

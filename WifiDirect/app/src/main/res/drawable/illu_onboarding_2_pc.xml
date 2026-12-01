@@ -1,0 +1,64 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="240dp"
+    android:height="190dp"
+    android:viewportWidth="240"
+    android:viewportHeight="190">
+    <!-- Soft aura -->
+    <path
+        android:fillColor="#EBF3FF"
+        android:pathData="M126,18 A78,78 0 1,1 125.9,18 Z" />
+
+    <!-- Laptop Lid -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M88,44 H206 C210.4,44 214,47.6 214,52 V132 H80 V52 C80,47.6 83.6,44 88,44 Z" />
+
+    <!-- Laptop Blue Screen -->
+    <path android:pathData="M87,51 H207 V126 H87 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startColor="#0EA5E9"
+                android:endColor="#1D4ED8"
+                android:startX="87"
+                android:startY="51"
+                android:endX="207"
+                android:endY="126"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Target T-bolt inside laptop screen -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M126,68 H168 L163,79 H149 L144,90 H156 L138,113 L143,96 H133 L139,79 H122 Z" />
+
+    <!-- Laptop Base -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M68,132 H224 L232,144 C233,146 231.5,148 228,148 H64 C60.5,148 59,146 60,144 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M128,132 H164 V136 H128 Z" />
+
+    <!-- Foreground Phone with Checkmark -->
+    <group
+        android:pivotX="60"
+        android:pivotY="118"
+        android:rotation="-10">
+        <path
+            android:fillColor="#1E293B"
+            android:pathData="M34,68 H86 C90,68 93,71 93,75 V160 C93,164 90,167 86,167 H34 C30,167 27,164 27,160 V75 C27,71 30,68 34,68 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M36,74 H84 C86,74 87,75 87,77 V158 C87,160 86,161 84,161 H36 C34,161 33,160 33,158 V77 C33,75 34,74 36,74 Z" />
+        <path
+            android:strokeColor="#2563EB"
+            android:strokeWidth="5.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:fillColor="@android:color/transparent"
+            android:pathData="M48,118 L57,127 L74,107" />
+    </group>
+</vector>
+

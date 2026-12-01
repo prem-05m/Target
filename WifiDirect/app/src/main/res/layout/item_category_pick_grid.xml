@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="108dp"
+    android:layout_margin="4dp"
+    android:background="@drawable/bg_rounded_12dp"
+    android:clickable="true"
+    android:clipToOutline="true"
+    android:focusable="true">
+
+    <!-- Pure Image/Video Thumbnail Only (no text clutter in grid mode) -->
+    <ImageView
+        android:id="@+id/ivGridThumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Media preview"
+        android:scaleType="centerCrop" />
+
+    <!-- Blue highlight ring overlay when selected -->
+    <View
+        android:id="@+id/viewGridSelectedRing"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_grid_selection_ring"
+        android:visibility="gone" />
+
+    <!-- Subtle bottom-left play badge for Videos -->
+    <FrameLayout
+        android:id="@+id/badgeGridVideoPlay"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="6dp"
+        android:background="#880F172A"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center"
+            android:contentDescription="Video"
+            android:src="@drawable/ic_m3_play"
+            app:tint="#FFFFFF" />
+    </FrameLayout>
+
+    <!-- Top-right crisp check indicator -->
+    <FrameLayout
+        android:id="@+id/badgeGridCheck"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_grid_check_unselected">
+
+        <ImageView
+            android:id="@+id/ivGridCheckMark"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center"
+            android:contentDescription="Selected"
+            android:src="@drawable/ic_m3_check"
+            android:visibility="gone"
+            app:tint="#FFFFFF" />
+    </FrameLayout>
+
+</FrameLayout>
+

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="screen_background">#000000</color>
+    <color name="screen_text">#F8FAFC</color>
+    <color name="screen_secondary_text">#94A3B8</color>
+    <color name="glass_accent">#38BDF8</color>
+    <color name="glass_danger_text">#EF4444</color>
+    <color name="action_bar_bg">#000000</color>
+    <color name="action_bar_text">#F8FAFC</color>
+    <color name="glass_card_stroke">#1E293B</color>
+    <color name="logo_card_bg">#000000</color>
+    <color name="chat_sent_bg">#CC142942</color>
+    <color name="chat_received_bg">#CC131B29</color>
+    <color name="chat_input_bg">#CC151E2E</color>
+    <color name="home_clean_bg">#000000</color>
+    <color name="device_card_bg">#B30D1422</color>
+    <color name="nav_bar_bg">#000000</color>
+    <color name="nav_bar_divider">#1E293B</color>
+    <color name="device_card_border">#1E293B</color>
+    <color name="nav_icon_inactive">#94A3B8</color>
+    <color name="drawer_surface_glass">#DC0B1120</color>
+    <color name="drawer_btn_bg">#8C131C2E</color>
+    <color name="chat_bar_frosted_bg">#A8111827</color>
+    <color name="glass_dialog_bg">#D4111827</color>
+    <color name="history_row_bg">#36131C2E</color>
+    <color name="picker_surface_bg">#EB0B1220</color>
+    <color name="nav_floating_bg">#F20A0F1A</color>
+    <color name="nav_active_pill_bg">#1A84FF</color>
+    <color name="nav_active_pill_text">#FFFFFF</color>
+</resources>

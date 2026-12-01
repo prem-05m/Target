@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/chatRoomRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_clean_bg"
+    tools:context=".ChatActivity.ChatRoomActivity">
+
+    <com.devotional.phynex.views.FloatingParticlesView
+        android:id="@+id/chatRoomParticles"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:orientation="vertical">
+
+        <!-- Full-Height Chat Area with Floating Transparent Header Over Messages -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- Full-Screen Chat Messages List Scrolling Under Top Header -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvChatMessages"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="12dp"
+                android:paddingTop="86dp"
+                android:paddingBottom="10dp" />
+
+            <!-- Transparent Floating Top Header Row + WhatsApp Contextual Selection Bar -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:background="@android:color/transparent"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <!-- Normal Chat Header: Separated Circular Back + Floating Transparent Device Pill -->
+                <LinearLayout
+                    android:id="@+id/chatNormalHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/btnChatBack"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_chat_circle_frosted"
+                        android:contentDescription="Back"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_m3_arrow_back"
+                        app:tint="@color/screen_text" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_chat_bar_frosted"
+                        android:elevation="3dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_chat_circle_glass">
+
+                            <ImageView
+                                android:id="@+id/ivPeerAvatar"
+                                android:layout_width="19dp"
+                                android:layout_height="19dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Peer"
+                                android:src="@drawable/ic_m3_phone"
+                                app:tint="@color/glass_accent" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="6dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvPeerName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/roboto_bold"
+                                android:maxLines="1"
+                                android:maxWidth="200dp"
+                                android:text="Peer Device"
+                                android:textColor="@color/screen_text"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvPeerStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/roboto_regular"
+                                android:maxLines="1"
+                                android:text="Connecting..."
+                                android:textColor="@color/glass_accent"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- WhatsApp-style Contextual Selection Top Bar -->
+                <LinearLayout
+                    android:id="@+id/chatContextActionBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:background="@drawable/bg_chat_bar_frosted"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp"
+                    android:visibility="gone">
+
+                    <ImageButton
+                        android:id="@+id/btnCtxClose"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Clear selection"
+                        android:src="@drawable/ic_m3_arrow_back"
+                        app:tint="@color/screen_text" />
+
+                    <TextView
+                        android:id="@+id/tvCtxCount"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/roboto_bold"
+                        android:text="1"
+                        android:textColor="@color/screen_text"
+                        android:textSize="17sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnCtxReply"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Reply"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_m3_reply"
+                        app:tint="@color/screen_text" />
+
+                    <ImageButton
+                        android:id="@+id/btnCtxDelete"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Delete"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_m3_delete"
+                        app:tint="@color/screen_text" />
+
+                    <ImageButton
+                        android:id="@+id/btnCtxCopy"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Copy"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_m3_copy"
+                        app:tint="@color/screen_text" />
+
+                    <ImageButton
+                        android:id="@+id/btnCtxForward"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Forward"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_m3_forward"
+                        app:tint="@color/screen_text" />
+
+                    <ImageButton
+                        android:id="@+id/btnCtxPin"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Pin"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_m3_pin"
+                        app:tint="@color/screen_text" />
+
+                    <ImageButton
+                        android:id="@+id/btnCtxInfo"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Info"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_m3_info"
+                        app:tint="@color/screen_text" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Floating WhatsApp Emoji Reaction Pill -->
+            <LinearLayout
+                android:id="@+id/floatingReactionBar"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/bg_chat_bar_frosted"
+                android:elevation="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/btnReactThumb"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="👍"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/btnReactHeart"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="❤️"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/btnReactLaugh"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="😂"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/btnReactWow"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="😮"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/btnReactSad"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="😢"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/btnReactPray"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="🙏"
+                    android:textSize="22sp" />
+
+                <ImageButton
+                    android:id="@+id/btnReactMore"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_chat_circle_glass"
+                    android:contentDescription="More emojis"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_m3_add"
+                    app:tint="@color/screen_text" />
+            </LinearLayout>
+        </FrameLayout>
+
+    <!-- Recording Audio Banner -->
+    <LinearLayout
+        android:id="@+id/recordingPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/bg_unread_badge" />
+
+        <TextView
+            android:id="@+id/tvRecordingTimer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/roboto_bold"
+            android:text="Recording voice... 00:00"
+            android:textColor="@color/glass_danger_text"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelRecording"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="Cancel"
+            android:textColor="@color/screen_secondary_text" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSendRecording"
+            style="@style/Widget.Target.GlassPrimaryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:paddingHorizontal="16dp"
+            android:text="Send"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- WhatsApp-style Swipe-to-Reply Quote Banner -->
+    <LinearLayout
+        android:id="@+id/replyPreviewBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="34dp"
+            android:background="@color/glass_accent" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvReplyPreviewSender"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/roboto_bold"
+                android:maxLines="1"
+                android:text="Replying to"
+                android:textColor="@color/glass_accent"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvReplyPreviewText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/roboto_regular"
+                android:maxLines="1"
+                android:text="Message preview"
+                android:textColor="@color/screen_secondary_text"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnCancelReply"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/roboto_bold"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="@color/screen_secondary_text"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Bottom Input Bar (Emoji/GIF/Sticker + Text + Audio Voice) -->
+    <LinearLayout
+        android:id="@+id/chatInputBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chat_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp">
+
+            <ImageButton
+                android:id="@+id/btnEmojiPicker"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Emoji, Stickers &amp; GIFs"
+                android:src="@drawable/ic_m3_emoji"
+                app:tint="@color/glass_accent" />
+
+            <EditText
+                android:id="@+id/etChatMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/roboto_regular"
+                android:hint="Message..."
+                android:imeOptions="actionSend"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLines="4"
+                android:minHeight="40dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="6dp"
+                android:textColor="@color/screen_text"
+                android:textColorHint="@color/screen_secondary_text"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnSendOrMic"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Send or Record Audio"
+            android:elevation="0dp"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_m3_mic"
+            app:tint="@color/screen_text" />
+    </LinearLayout>
+
+    <!-- Categorized Emoji / Sticker / GIF Picker Drawer -->
+    <LinearLayout
+        android:id="@+id/emojiPickerPanel"
+        android:layout_width="match_parent"
+        android:layout_height="270dp"
+        android:background="@drawable/bg_glass_panel"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModeEmojis"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="😀 Emojis"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModeStickers"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="✨ Stickers"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModeGifs"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="🎞️ GIFs"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPickDeviceGif"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="+ GIF"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/emojiCategoryScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/emojiCategoryTabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp" />
+        </HorizontalScrollView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvEmojiGrid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMediaGrid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone" />
+    </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

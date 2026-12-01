@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Wifidirect" parent="Theme.Target" />
+
+    <style name="Widget.Target.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">@color/action_bar_bg</item>
+        <item name="elevation">0dp</item>
+        <item name="titleTextStyle">@style/TextAppearance.Target.ActionBar.Title</item>
+    </style>
+
+    <style name="TextAppearance.Target.ActionBar.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/action_bar_text</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/roboto_bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <style name="Widget.Target.GlassButton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/bg_glass_button</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/screen_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/roboto_bold</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:elevation">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="iconTint">@color/glass_accent</item>
+        <item name="iconSize">22dp</item>
+        <item name="iconPadding">12dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="Widget.Target.GlassPrimaryButton" parent="Widget.Target.GlassButton">
+        <item name="android:background">@drawable/bg_glass_primary_button</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:elevation">8dp</item>
+        <item name="iconTint">@color/white</item>
+    </style>
+
+    <style name="Widget.Target.GlassDangerButton" parent="Widget.Target.GlassButton">
+        <item name="android:background">@drawable/bg_glass_danger_button</item>
+        <item name="android:textColor">@color/glass_danger_text</item>
+        <item name="iconTint">@color/glass_danger_text</item>
+    </style>
+
+    <style name="Widget.Target.DrawerButton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_drawer_button_glass</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/screen_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/roboto_bold</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="iconTint">@color/screen_text</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconPadding">12dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="Widget.Target.DrawerPrimaryButton" parent="Widget.Target.DrawerButton">
+        <item name="android:background">@drawable/bg_drawer_primary_button</item>
+        <item name="android:textColor">@color/screen_text</item>
+        <item name="iconTint">@color/screen_text</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+</resources>

@@ -1,0 +1,29 @@
+# Build & IDE outputs
+**/bin/
+**/obj/
+**/build/
+**/.gradle/
+**/.idea/
+.idea/
+.vs/
+*.iml
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Publish & packaged binaries (keep repo lightweight & under GitHub 100MB limit)
+PC WifiDirect/Publish/
+PC WifiDirect/msix_layout/
+*.exe
+*.msix
+*.apk
+/TargetPC_v1.0_Windows_x64.zip
+
+# Local config & signing keys
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.pepk
+*.pfx

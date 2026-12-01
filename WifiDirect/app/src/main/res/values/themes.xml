@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.Target" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/glass_accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorControlNormal">@color/action_bar_text</item>
+        <item name="android:windowBackground">@color/screen_background</item>
+        <item name="android:statusBarColor">@color/action_bar_bg</item>
+        <item name="android:navigationBarColor">@color/action_bar_bg</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="windowActionBarOverlay">false</item>
+        <item name="actionBarStyle">@style/Widget.Target.ActionBar</item>
+    </style>
+
+    <style name="Theme.Target.NoActionBar" parent="Theme.Target">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+    </style>
+
+    <style name="Theme.Target.Splash" parent="Theme.Target.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_splash_glow</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+
+    <style name="Theme.Target.Translucent" parent="Theme.Target.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+
+</resources>

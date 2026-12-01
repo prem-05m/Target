@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FF000000</color>
+    <color name="purple_500">#FF000000</color>
+    <color name="purple_700">#FF000000</color>
+    <color name="teal_200">#FF000000</color>
+    <color name="teal_700">#FF000000</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="background_black">#000000</color>
+    <color name="button_gray">#4D4D4D</color>
+    <color name="color_top_bar">#000000</color>
+    <color name="logo_background_color">#FFFFFF</color>
+
+    <color name="screen_background">#FFFFFF</color>
+    <color name="screen_text">#0F172A</color>
+    <color name="screen_secondary_text">#64748B</color>
+    <color name="glass_accent">#0070F3</color>
+    <color name="glass_danger_text">#EF4444</color>
+    <color name="action_bar_bg">#FFFFFF</color>
+    <color name="action_bar_text">#0F172A</color>
+    <color name="glass_card_stroke">#E2E8F0</color>
+    <color name="logo_card_bg">#FFFFFF</color>
+    <color name="chat_sent_bg">#CCEFF6FF</color>
+    <color name="chat_received_bg">#CCF8FAFC</color>
+    <color name="chat_input_bg">#CCF1F5F9</color>
+    <color name="home_clean_bg">#FFFFFF</color>
+    <color name="device_card_bg">#B8FFFFFF</color>
+    <color name="nav_bar_bg">#FFFFFF</color>
+    <color name="nav_bar_divider">#E2E8F0</color>
+    <color name="device_card_border">#2E64748B</color>
+    <color name="nav_icon_inactive">#64748B</color>
+    <color name="drawer_surface_glass">#E2F8FAFC</color>
+    <color name="drawer_btn_bg">#96FFFFFF</color>
+    <color name="chat_bar_frosted_bg">#B8FFFFFF</color>
+    <color name="glass_dialog_bg">#D9FFFFFF</color>
+    <color name="history_row_bg">#38FFFFFF</color>
+    <color name="picker_surface_bg">#EBFFFFFF</color>
+    <color name="nav_floating_bg">#F2FFFFFF</color>
+    <color name="nav_active_pill_bg">#1A84FF</color>
+    <color name="nav_active_pill_text">#FFFFFF</color>
+</resources>

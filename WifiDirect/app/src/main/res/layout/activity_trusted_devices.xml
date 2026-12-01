@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_liquid_glass"
+    android:fitsSystemWindows="true"
+    android:paddingHorizontal="18dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp"
+    tools:context=".TrustedDevicesActivity.TrustedDevicesActivity">
+
+    <LinearLayout
+        android:id="@+id/trustedHeaderCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/logoImageView"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/app_name"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/target_logo" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto_bold"
+                android:text="Trusted Devices"
+                android:textColor="@color/screen_text"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/roboto_regular"
+                android:text="Remembered peer devices for quick sharing"
+                android:textColor="@color/screen_secondary_text"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvEmptyMessage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="4dp"
+        android:fontFamily="@font/roboto_regular"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="No trusted devices"
+        android:textColor="@color/screen_secondary_text"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/trustedHeaderCard" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTrustedDevices"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="14dp"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@id/trustedActionDock"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/trustedHeaderCard"
+        tools:listitem="@layout/item_trusted_device" />
+
+    <LinearLayout
+        android:id="@+id/trustedActionDock"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="14dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddToTrusted"
+            style="@style/Widget.Target.GlassButton"
+            android:layout_marginBottom="10dp"
+            android:text="Add to Trusted Devices"
+            android:visibility="gone"
+            app:icon="@drawable/ic_m3_add" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFetchDevices"
+            style="@style/Widget.Target.GlassPrimaryButton"
+            android:text="Fetch Connected Devices"
+            app:icon="@drawable/ic_m3_sync" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

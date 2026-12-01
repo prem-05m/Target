@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>TargetPC</AssemblyName>
+    <RootNamespace>TargetPC</RootNamespace>
+    <ApplicationIcon>TargetPC.ico</ApplicationIcon>
+    <Company>Phynex</Company>
+    <Authors>Phynex</Authors>
+    <Product>TARGET PC</Product>
+    <Description>TARGET PC - Ultra-fast Wi-Fi Direct file sharing by Phynex.in</Description>
+    <Copyright>Copyright © 2026 Phynex. All rights reserved.</Copyright>
+    <AssemblyTitle>TARGET PC</AssemblyTitle>
+    <AssemblyProduct>TARGET PC</AssemblyProduct>
+    <AssemblyCompany>Phynex</AssemblyCompany>
+    <AssemblyCopyright>Copyright © 2026 Phynex</AssemblyCopyright>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Version>2.0.0</Version>
+    <InformationalVersion>2.0 (Build 2)</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="TargetPC.ico" />
+    <Resource Include="TargetLogo.png" />
+    <None Update="TargetPC.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>

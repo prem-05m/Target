@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="156dp"
+    android:height="26dp"
+    android:viewportWidth="156"
+    android:viewportHeight="26">
+    <!-- T -->
+    <path
+        android:fillColor="@color/screen_text"
+        android:pathData="M2,4 H22 V9 H15 V22 H9 V9 H2 Z" />
+    <!-- A -->
+    <path
+        android:fillColor="@color/screen_text"
+        android:pathData="M31,4 H43 L50,22 H43.5 L42,18 H32 L30.5,22 H24 Z M33.5,13.5 H40.5 L37,7.5 Z" />
+    <!-- R -->
+    <path
+        android:fillColor="@color/screen_text"
+        android:pathData="M53,4 H69 C73,4 75,6.5 75,10 C75,12.8 73.5,14.7 70.8,15.4 L75.5,22 H69 L65,16 H59 V22 H53 Z M59,8.5 V12 H67.5 C68.8,12 69.5,11.3 69.5,10.2 C69.5,9.2 68.8,8.5 67.5,8.5 Z" />
+    <!-- G -->
+    <path
+        android:fillColor="@color/screen_text"
+        android:pathData="M81,4 H100 V9 H86.5 V17 H95 V14.5 H90 V10.5 H101 V22 H81 C78.5,22 77.5,20.5 77.5,18 V8 C77.5,5.5 78.5,4 81,4 Z" />
+    <!-- E -->
+    <path
+        android:fillColor="@color/screen_text"
+        android:pathData="M105,4 H126 V8.8 H111 V10.8 H123 V15 H111 V17.2 H126 V22 H105 Z" />
+    <!-- T -->
+    <path
+        android:fillColor="@color/screen_text"
+        android:pathData="M130,4 H154 V9 H145 V22 H139 V9 H130 Z" />
+</vector>
+

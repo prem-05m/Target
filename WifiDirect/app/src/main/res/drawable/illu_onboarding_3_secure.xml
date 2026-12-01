@@ -1,0 +1,52 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="240dp"
+    android:height="190dp"
+    android:viewportWidth="240"
+    android:viewportHeight="190">
+    <!-- Concentric soft blue shadows under shield -->
+    <path
+        android:fillColor="#EBF3FF"
+        android:pathData="M120,16 A80,80 0 1,1 119.9,16 Z" />
+    <path
+        android:fillColor="#DCEAFF"
+        android:pathData="M120,160 A54,14 0 1,1 119.9,160 Z" />
+
+    <!-- Shield body -->
+    <path android:pathData="M120,24 L174,46 V92 C174,129 149,154 120,166 C91,154 66,129 66,92 V46 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startColor="#3B82F6"
+                android:endColor="#1D4ED8"
+                android:startX="66"
+                android:startY="24"
+                android:endX="174"
+                android:endY="166"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Lighter inner bevel -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M120,33 L165,51 V91 C165,123 144,145 120,156 C96,145 75,123 75,91 V51 Z" />
+
+    <!-- White Padlock shackle -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M105,83 V73 C105,64.7 111.7,58 120,58 C128.3,58 135,64.7 135,73 V83" />
+
+    <!-- White Padlock body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M100,82 H140 C143.3,82 146,84.7 146,88 V116 C146,119.3 143.3,122 140,122 H100 C96.7,122 94,119.3 94,116 V88 C94,84.7 96.7,82 100,82 Z" />
+
+    <!-- Blue keyhole inside lock -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M120,93 A4.5,4.5 0 1,1 119.9,93 Z M117.5,99 H122.5 L123.5,110 H116.5 Z" />
+</vector>
+
