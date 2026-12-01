@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/readme/banner.webp" alt="TARGET & TARGET PC — Offline P2P File Sharing & Messaging" width="100%">
+</p>
+
 # ⚡ TARGET & TARGET PC
 
 > **High-speed, offline-capable P2P file transfer and real-time local + Tailscale messaging across Android and Windows PC — zero cloud, zero external servers.**
